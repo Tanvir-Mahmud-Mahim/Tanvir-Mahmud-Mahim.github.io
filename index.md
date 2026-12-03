@@ -73,6 +73,10 @@ I welcome questions on any of these topics, and offers of collaboration, at [tan
 
 <ul class="news">
   <li>
+    <span class="news-date">Dec 2026</span>
+    <span class="news-body">New releases of two open-source tools. <strong>hamop</strong> now computes how 2D semiconductors absorb light when electron and hole bind into an exciton, and the light absorbed by point defects, and takes the matrices of a first-principles calculation directly. <strong>sqzcomb</strong> adds the Raman noise of glass and the timing noise it causes in soliton microcombs. All twelve tools also have shorter, plainer documentation. <a href="{{ '/software/' | relative_url }}">Details</a></span>
+  </li>
+  <li>
     <span class="news-date">Nov 2026</span>
     <span class="news-body">All twelve open-source tools have new releases. Each one closes limits that its own documentation listed, wherever the new result could be checked against an exact answer or a second calculation; the rest are still listed, with the reason. Each also fixes the bugs found in a new review of its code. <a href="{{ '/software/' | relative_url }}">Details</a></span>
   </li>
