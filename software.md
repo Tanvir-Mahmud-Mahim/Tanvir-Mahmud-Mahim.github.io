@@ -20,7 +20,7 @@ They are also made for a lab's own measurements. Most can plan a measurement bef
 <tbody>
 <tr><td><a href="#ramansep">ramansep</a></td><td>Raman maps of 2D materials: separate strain from extra charge</td><td class="ver">0.17.1</td></tr>
 <tr><td><a href="#kpenvelope">kpenvelope</a></td><td>Nitride semiconductors (GaN, AlN): from layers to transistors</td><td class="ver">0.38.1</td></tr>
-<tr><td><a href="#sqzcomb">sqzcomb</a></td><td>Squeezed light from ring resonators</td><td class="ver">0.20.1</td></tr>
+<tr><td><a href="#sqzcomb">sqzcomb</a></td><td>Squeezed light from ring resonators</td><td class="ver">0.21.0</td></tr>
 <tr><td><a href="#absnoise">absnoise</a></td><td>Built-in noise of superconducting junctions and thermal detectors</td><td class="ver">0.17.1</td></tr>
 <tr><td><a href="#cavsqueeze">cavsqueeze</a></td><td>Spin ensembles in resonators driven into quieter states</td><td class="ver">1.21.1</td></tr>
 <tr><td><a href="#sparq">SPARQ</a></td><td>Screening candidate single-photon sources</td><td class="ver">0.16.1</td></tr>
@@ -29,12 +29,12 @@ They are also made for a lab's own measurements. Most can plan a measurement bef
 <tr><td><a href="#fabtwin">fabtwin</a></td><td>Optical coatings designed for a machine's real errors</td><td class="ver">0.13.1</td></tr>
 <tr><td><a href="#fracpll">fracpll</a></td><td>Frequency synthesizers (phase-locked loops) from measured parts</td><td class="ver">0.9.1</td></tr>
 <tr><td><a href="#lockkernel">lockkernel</a></td><td>When a crowd of oscillators starts to beat together</td><td class="ver">1.7.1</td></tr>
-<tr><td><a href="#labplan">labplan</a></td><td>Plan, fit and document a calibration of any model</td><td class="ver">0.7.1</td></tr>
+<tr><td><a href="#labplan">labplan</a></td><td>Plan, fit and document a calibration of any model</td><td class="ver">0.8.0</td></tr>
 </tbody>
 </table>
 </div>
 
-The latest releases came out between late November and early December 2026. Two of them add new science. hamop 0.17 computes how a 2D semiconductor absorbs light when the excited electron and the hole it leaves behind bind into an exciton, works out the light absorbed by point defects, and takes the matrices of a first-principles calculation directly. sqzcomb 0.20 adds the Raman noise of glass and the timing noise it causes in soliton microcombs. Then, on 3 December, all twelve tools got easier documentation: each README is now a short overview with a first example, and the examples, the list of functions, the checks and the limits each have their own page, in plainer words. That last update changes no code and no result.
+The latest releases came out between late November and early December 2026. Two of them add new science. hamop 0.17 computes how a 2D semiconductor absorbs light when the excited electron and the hole it leaves behind bind into an exciton, works out the light absorbed by point defects, and takes the matrices of a first-principles calculation directly. sqzcomb 0.20 adds the Raman noise of glass and the timing noise it causes in soliton microcombs. Then, on 3 December, all twelve tools got easier documentation: each README is now a short overview with a first example, and the examples, the list of functions, the checks and the limits each have their own page, in plainer words. That last update changes no code and no result. On 4 December, sqzcomb 0.21 and labplan 0.8 followed the revised version of our Raman timing-noise manuscript: sqzcomb checks whether a comb's stated pump power, linewidth and detuning can hold a soliton at all, and plans a detuning scan that tests the Raman noise, and labplan gives the chance that a planned measurement rejects a wrong model.
 
 Every release is checked the same way. New features are tested against an exact answer, a published number or a second, independent calculation, the limits that could not be closed are still listed with the reason, and each changelog on GitHub lists every change.
 
@@ -72,7 +72,7 @@ Every release is checked the same way. New features are tested against an exact 
 <h3>sqzcomb</h3>
 <p class="project-meta">Microcombs · squeezed light · quantum noise</p>
 <p>Tiny ring resonators can make squeezed light: light whose noise drops below the usual quantum limit when it is measured the right way. sqzcomb predicts how much of that squeezing a detector will see after everything that eats it on the way, such as losses, imperfect detectors and the way the light is coupled out. It also handles pairs of coupled rings, which its tests drive past the single-ring limit, and the entanglement between pairs of comb lines. It also predicts how steadily a soliton comb ticks.</p>
-<p class="release-note"><strong>Latest new features (0.20.0).</strong> The glass of a ring resonator answers light with a slight delay (its Raman response). That delay pulls a soliton's spectrum toward the red, and by the same physics it also jostles the soliton at random, so the comb ticks less steadily. sqzcomb now computes this Raman noise for silica with three published models, the timing noise of a soliton microcomb that follows from it, and the noise it adds to squeezed light. A simple rule turns a measured red shift into the size of the noise. The tests reproduce the numbers of our manuscript on this effect.</p>
+<p class="release-note"><strong>Latest new features (0.21.0).</strong> The glass of a ring resonator answers light with a slight delay (its Raman response), which pulls a soliton's spectrum toward the red and also jostles it at random, so the comb ticks less steadily (added in 0.20). New in 0.21: a check of whether a stated pump power, linewidth and detuning can hold a soliton at all; the red shift from a textbook formula, next to the full calculation; which vibrations of the glass make the noise; and the planning of a detuning scan, with the exact chance that it tells the models apart. The tests reproduce the new numbers of the revised manuscript.</p>
 <p><code>pip install sqzcomb</code></p>
 <ul class="pub-actions">
 <li><a class="chip chip-code" href="https://github.com/TaN-MM-Org/sqzcomb" rel="noopener">Code · GitHub</a></li>
@@ -198,7 +198,7 @@ Every release is checked the same way. New features are tested against an exact 
 <h3>labplan</h3>
 <p class="project-meta">Any experiment · plan, fit, and certify a calibration</p>
 <p>Before every calibration, a lab has to decide which settings to measure and how many repeats the error bar it needs will cost. labplan answers that for any instrument or experiment you can describe with a Python function. It plans the measurement, fits the data once you have it, and tells you when a planned measurement cannot determine what you asked for. It can also wrap the result in error bounds that hold even if the model is wrong. Then it writes the record an audit or a lab notebook needs: values with error bars, a fingerprint of the raw data, software versions, time and operator. It needs only NumPy, and every model must carry a literature reference.</p>
-<p class="release-note"><strong>Latest new features (0.7.0).</strong> Fits with errors on both axes can now take a correlation between the error of a setting and the error of its reading, and a new Monte Carlo propagation drops the straight-line approximation. Three wrong answers are fixed, one of them an error bar 40% too small.</p>
+<p class="release-note"><strong>Latest new features (0.8.0).</strong> Before measuring, labplan can now say how likely a planned measurement is to reject a wrong model by the usual chi-squared test, and how small the errors must be to make that likely. It is exact when the fitted model is a straight line in its parameters, can be checked by simulation otherwise, and still needs only NumPy.</p>
 <p><code>pip install labplan</code></p>
 <ul class="pub-actions">
 <li><a class="chip chip-code" href="https://github.com/TaN-MM-Org/labplan" rel="noopener">Code · GitHub</a></li>

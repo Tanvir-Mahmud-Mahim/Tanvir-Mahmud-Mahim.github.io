@@ -74,6 +74,10 @@ I welcome questions on any of these topics, and offers of collaboration, at [tan
 <ul class="news">
   <li>
     <span class="news-date">Dec 2026</span>
+    <span class="news-body">Two more releases follow the revised version of our Raman timing-noise manuscript. <strong>sqzcomb</strong> 0.21 checks whether a comb's stated pump power, linewidth and detuning can hold a soliton at all, and plans a detuning scan that tests the Raman noise; <strong>labplan</strong> 0.8 gives the chance that a planned measurement rejects a wrong model. <a href="{{ '/software/' | relative_url }}">Details</a></span>
+  </li>
+  <li>
+    <span class="news-date">Dec 2026</span>
     <span class="news-body">New releases of two open-source tools. <strong>hamop</strong> now computes how 2D semiconductors absorb light when electron and hole bind into an exciton, and the light absorbed by point defects, and takes the matrices of a first-principles calculation directly. <strong>sqzcomb</strong> adds the Raman noise of glass and the timing noise it causes in soliton microcombs. All twelve tools also have shorter, plainer documentation. <a href="{{ '/software/' | relative_url }}">Details</a></span>
   </li>
   <li>
