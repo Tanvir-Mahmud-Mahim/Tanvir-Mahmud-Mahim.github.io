@@ -74,6 +74,10 @@ I welcome questions on any of these topics, and offers of collaboration, at [tan
 <ul class="news">
   <li>
     <span class="news-date">Dec 2026</span>
+    <span class="news-body">Three releases follow our manuscript on Mg-capped GaN hole gases. <strong>kpenvelope</strong> 0.39 works out what scatters the holes, exactly, and the quantum corrections that decide whether such a gas conducts better or worse on cooling; <strong>hamop</strong> 0.18 computes how a disordered 2D metal loses its conductance; <strong>labplan</strong> 0.9 fits several samples at once with shared and own parameters. <a href="{{ '/software/' | relative_url }}">Details</a></span>
+  </li>
+  <li>
+    <span class="news-date">Dec 2026</span>
     <span class="news-body">Two more releases follow the revised version of our Raman timing-noise manuscript. <strong>sqzcomb</strong> 0.21 checks whether a comb's stated pump power, linewidth and detuning can hold a soliton at all, and plans a detuning scan that tests the Raman noise; <strong>labplan</strong> 0.8 gives the chance that a planned measurement rejects a wrong model. <a href="{{ '/software/' | relative_url }}">Details</a></span>
   </li>
   <li>
